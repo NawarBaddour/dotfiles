@@ -20,7 +20,7 @@ require("lazy").setup({
 	lockfile = vim.fn.stdpath("state") .. "/lazy/lazy-lock.json",
 
 	install = {
-		colorscheme = { "catppuccin" },
+		colorscheme = { "nvchad" },
 	},
 
 	ui = {

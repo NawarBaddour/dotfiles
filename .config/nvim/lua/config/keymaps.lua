@@ -1,6 +1,6 @@
-local utils = require("utils")
-local selection = require("utils.selection")
+local notify = require("utils.notify")
 local icons = require("utils.icons")
+local selection = require("utils.selection")
 
 local function lazyredraw_cmd_map(mode, lhs, cmd, opts)
 	vim.keymap.set(mode, lhs, "<Cmd>set lazyredraw<CR>" .. cmd .. "<Cmd>set nolazyredraw<CR>", opts)
@@ -107,6 +107,11 @@ local function new_line(above)
 	vim.fn.setpos(".", cursor_pos)
 end
 
+local function toggle_word_wrap()
+	vim.api.nvim_set_option_value("wrap", not vim.o.wrap, { scope = "local" })
+	notify.toggle("Word Wrap", vim.o.wrap)
+end
+
 local function toggle_show_end_of_line()
 	local state
 
@@ -118,7 +123,7 @@ local function toggle_show_end_of_line()
 		vim.opt.listchars:append({ eol = icons.downwards_arrow_with_tip_leftwards })
 	end
 
-	utils.notify_toggle("End of Line", state)
+	notify.toggle("End of Line", state)
 end
 
 -- TODO: check out rsi.vim
@@ -165,8 +170,7 @@ vim.keymap.set("n", "<C-l>", "<Cmd>wincmd l<CR>", { desc = "Move focus to the ri
 vim.keymap.set("n", "<C-j>", "<Cmd>wincmd j<CR>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<Cmd>wincmd k<CR>", { desc = "Move focus to the upper window" })
 
-vim.keymap.set("n", "<Leader>l", vim.diagnostic.setloclist, { desc = "Show diagnostics in [l]ocation list" })
-
+vim.keymap.set("n", "<Leader>tw", toggle_word_wrap, { desc = "[t]oggle word [w]rap" })
 vim.keymap.set("n", "<Leader>te", toggle_show_end_of_line, { desc = "[t]oggle show [e]nd of line" })
 
 -- TODO: move to after/ftplugins

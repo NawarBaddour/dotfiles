@@ -1,5 +1,5 @@
 -- NOTE: Done
-local utils = require("utils")
+local notify = require("utils.notify")
 local icons = require("utils.icons")
 
 return {
@@ -67,22 +67,22 @@ return {
 
 		map2("n", "<Leader>gl", gitsigns.setloclist, { desc = "Show hunks in [l]ocation list" })
 
-		map1("n", "<Leader>tb", function()
-			utils.notify_toggle("Blame Line", gitsigns.toggle_current_line_blame())
-		end, { desc = "[t]oggle show [b]lame line" })
+		map1("n", "<Leader>tB", function()
+			notify.toggle("Blame Line", gitsigns.toggle_current_line_blame())
+		end, { desc = "[t]oggle show [B]lame line" })
 
-		map1("n", "<Leader>tl", function()
-			utils.notify_toggle("Line Highlights", gitsigns.toggle_linehl())
-		end, { desc = "[t]oggle show [l]ine highlights" })
+		map1("n", "<Leader>tL", function()
+			notify.toggle("Line Highlights", gitsigns.toggle_linehl())
+		end, { desc = "[t]oggle show [L]ine highlights" })
 
-		map1("n", "<Leader>td", function()
+		map1("n", "<Leader>tD", function()
 			-- NOTE:: deprecated
-			utils.notify_toggle("Deleted Lines", gitsigns.toggle_deleted())
-		end, { desc = "[t]oggle show [d]eleted lines" })
+			notify.toggle("Deleted Lines", gitsigns.toggle_deleted())
+		end, { desc = "[t]oggle show [D]eleted lines" })
 
-		map1("n", "<Leader>tw", function()
-			utils.notify_toggle("Word Difference", gitsigns.toggle_word_diff())
-		end, { desc = "[t]oggle show [w]ord difference" })
+		map1("n", "<Leader>tW", function()
+			notify.toggle("Word Difference", gitsigns.toggle_word_diff())
+		end, { desc = "[t]oggle show [W]ord difference" })
 
 		local signs = {
 			add = { text = icons.box_drawings_heavy_vertical },

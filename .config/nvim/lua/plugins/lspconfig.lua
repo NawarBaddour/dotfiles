@@ -16,10 +16,12 @@ return {
 		},
 	},
 	config = function()
-		for _, keymap in ipairs(lsp.keymaps) do
+		for _, keymap in ipairs(lsp.keymaps.get()) do
 			vim.keymap.set(keymap.mode or "n", keymap.lhs, keymap.callback, { desc = keymap.desc })
 		end
 
+		-- TODO: https://github.com/RRethy/vim-illuminate or similar?
+		-- and https://github.com/andymass/vim-matchup ?
 		vim.api.nvim_create_autocmd("LspAttach", {
 			desc = "Add LSP highlights autocommands",
 			group = vim.api.nvim_create_augroup("nvconfig-lsp-attach", { clear = true }),

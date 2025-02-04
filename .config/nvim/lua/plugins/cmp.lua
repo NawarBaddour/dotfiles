@@ -1,6 +1,7 @@
 local highlight = require("utils.highlight")
 local lsp = require("utils.lsp")
 
+-- TODO: border or opaque when transparency
 return {
 	"hrsh7th/nvim-cmp",
 	event = "InsertEnter",
@@ -77,13 +78,13 @@ return {
 
 			window = {
 				completion = {
-					winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:None",
+					winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:,CurSearch:",
 					col_offset = -3,
 					side_padding = 0,
 				},
 				-- TODO: make K documentation menu same?
 				documentation = {
-					winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:None",
+					winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:,CurSearch:",
 				},
 			},
 

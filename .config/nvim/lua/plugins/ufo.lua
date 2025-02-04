@@ -1,9 +1,22 @@
 -- INFO: Done
+local icons = require("utils.icons")
 local highlight = require("utils.highlight")
 local lsp = require("utils.lsp")
-local icons = require("utils.icons")
 
 local hover_desc = "Hover"
+local mapping = {
+	scrollB = "<C-b>",
+	scrollF = "<C-f>",
+	scrollU = "<C-u>",
+	scrollD = "<C-d>",
+	scrollE = "<C-E>",
+	scrollY = "<C-Y>",
+	jumpTop = "[[",
+	jumpBot = "]]",
+	switch = "K",
+	trace = "<CR>",
+	close = "<Esc>",
+}
 
 local function hover()
 	local function fallback_hover()
@@ -28,22 +41,21 @@ local function hover()
 
 		for _, key in ipairs(keys) do
 			-- TODO: ignore which key?
-			local desc = vim.fn.maparg(key, "n", false, true).desc
-			vim.keymap.set("n", key, "<CR>" .. key, { desc = desc, buffer = buf_nr, remap = true })
+			vim.keymap.set("n", key, mapping.trace .. key, { buffer = buf_nr, remap = true })
 		end
 
-		for _, keymap in ipairs(lsp.keymaps) do
-			vim.keymap.set(keymap.mode or "n", keymap.lhs, keymap.ufo_trace and function()
-				vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<CR>", true, true, true), "x", false)
+		for _, keymap in ipairs(lsp.keymaps.get()) do
+			vim.keymap.set(keymap.mode or "n", keymap.lhs, keymap.ufo_trace == lsp.keymaps.ufo.TRACE and function()
+				vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(mapping.trace, true, true, true), "x", false)
 				keymap.callback()
-			end or function()
+			end or keymap.ufo_trace == lsp.keymaps.ufo.CLOSE and function()
 				vim.api.nvim_win_close(win_id, false)
 				keymap.callback()
-			end, { desc = keymap.desc, buffer = buf_nr, remap = keymap.ufo_trace })
+			end or keymap.callback, { desc = keymap.desc, buffer = buf_nr })
 		end
 
 		vim.keymap.set("n", "K", function()
-			vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<CR>", true, true, true), "x", false)
+			vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(mapping.trace, true, true, true), "x", false)
 			fallback_hover()
 		end, { desc = hover_desc, buffer = buf_nr })
 	else
@@ -124,19 +136,7 @@ return {
 					maxheight = 20,
 				},
 
-				mappings = {
-					scrollB = "<C-b>",
-					scrollF = "<C-f>",
-					scrollU = "<C-u>",
-					scrollD = "<C-d>",
-					scrollE = "<C-E>",
-					scrollY = "<C-Y>",
-					jumpTop = "[[",
-					jumpBot = "]]",
-					switch = "K",
-					trace = "<CR>",
-					close = "<Esc>",
-				},
+				mappings = mapping,
 			},
 		}
 	end,

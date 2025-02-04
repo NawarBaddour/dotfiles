@@ -43,7 +43,7 @@ return {
 			spec = {
 				{ "<Leader>c", group = "[c]ode", mode = { "n", "x" } },
 				{ "<Leader>d", group = "[d]ocument" },
-				{ "<Leader>r", group = "[r]ename", mode = { "n", "x" } },
+				{ "<Leader>r", group = "[r]e", mode = { "n", "x" } },
 				{ "<Leader>s", group = "[s]earch" },
 				{ "<Leader>w", group = "[w]orkspace" },
 				{ "<Leader>t", group = "[t]oggle" },
