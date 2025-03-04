@@ -1,8 +1,4 @@
-M = {
-	Folded = { bg = "#342E4F" },
-	FoldedCurserLine = { bg = "#443E5F" },
-	FoldedVisual = { bg = "#544E6F", bold = true },
-}
+M = {}
 
 local persistent_hls = {}
 

@@ -48,6 +48,7 @@ return {
 			},
 		},
 		textobjects = {
+			-- FIX: select causes startuptime due to checking if the queries are available!
 			select = {
 				enable = true,
 				lookahead = true,

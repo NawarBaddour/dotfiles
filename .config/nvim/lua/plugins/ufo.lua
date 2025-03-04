@@ -63,9 +63,9 @@ local function hover()
 	end
 end
 
-local function fold_virt_text_handler(virt_text, lnum, end_lnum, width, truncate)
+local function fold_virt_text_handler(virt_text, start_lnum, end_lnum, width, truncate)
 	local suffix_left = " " .. icons.midline_horizontal_ellipsis .. " "
-	local suffix_right = "    (" .. end_lnum - lnum .. " lines) "
+	local suffix_right = "    (" .. end_lnum - start_lnum .. " lines) "
 
 	local target_width = width - vim.fn.strdisplaywidth(suffix_right) - vim.fn.strdisplaywidth(suffix_left)
 	local cur_width = 0

@@ -1,3 +1,4 @@
+-- INFO: Done
 local notify = require("utils.notify")
 local icons = require("utils.icons")
 local selection = require("utils.selection")
@@ -108,7 +109,7 @@ local function new_line(above)
 end
 
 local function toggle_word_wrap()
-	vim.api.nvim_set_option_value("wrap", not vim.o.wrap, { scope = "local" })
+	vim.opt_local.wrap = not vim.o.wrap
 	notify.toggle("Word Wrap", vim.o.wrap)
 end
 

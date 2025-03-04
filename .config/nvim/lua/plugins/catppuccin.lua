@@ -21,7 +21,6 @@ return {
 				local num_col_bg = colors.surface0
 
 				return {
-					FloatBorder = { bg = colors.mantle },
 					FloatTitle = { fg = colors.red, bg = colors.mantle },
 
 					WinSeparator = { fg = colors.mantle, bg = colors.mantle },

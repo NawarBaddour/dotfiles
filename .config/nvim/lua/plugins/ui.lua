@@ -26,8 +26,8 @@ return {
 			if #files == 0 then
 				require("base46").load_all_highlights()
 			else
-				for _, v in ipairs(files) do
-					dofile(v)
+				for _, file in ipairs(files) do
+					dofile(file)
 				end
 			end
 
@@ -67,9 +67,9 @@ return {
 			})
 
 			vim.keymap.set("n", "<Leader>tt", function()
-				theme.config.transparency = not theme.config.transparency
+				theme.config.transparent = not theme.config.transparent
 				require("nvchad.utils").reload()
-				notify.toggle("Transparency", theme.config.transparency)
+				notify.toggle("Transparency", theme.config.transparent)
 			end, { desc = "[t]oggle [t]ransparency" })
 
 			-- FIX: tabufline toggle should work the same and should be synced if possible

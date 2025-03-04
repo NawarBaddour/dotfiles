@@ -1,3 +1,4 @@
+-- INFO: Done
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight yanked text",
 	group = vim.api.nvim_create_augroup("nvconfig-highlight-yank", { clear = true }),
@@ -22,8 +23,8 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 		original_hl.default = nil
 		vim.api.nvim_set_hl(0, "Visual", { link = "Substitute" })
 
-		original_cursor = vim.opt.guicursor
-		vim.opt.guicursor = { "a:blinkwait700-blinkoff400-blinkon250" }
+		original_cursor = vim.o.guicursor
+		vim.opt_local.guicursor = "a:blinkwait700-blinkoff400-blinkon250"
 	end,
 })
 
@@ -35,6 +36,6 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 	callback = function()
 		vim.api.nvim_set_hl(0, "Visual", original_hl)
 
-		vim.opt.guicursor = original_cursor
+		vim.opt_local.guicursor = original_cursor
 	end,
 })

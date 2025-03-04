@@ -1,41 +1,42 @@
+-- INFO: Done
 local icons = require("utils.icons")
 
 local foldcolumn = 1
 
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 0
-vim.opt.softtabstop = 0
-vim.opt.expandtab = false
-vim.opt.smarttab = true
-vim.opt.autoindent = true
+vim.o.tabstop = 4
+vim.o.shiftwidth = 0
+vim.o.softtabstop = 0
+vim.o.expandtab = false
+vim.o.smarttab = true
+vim.o.autoindent = true
 
-vim.opt.number = true
-vim.opt.relativenumber = true
+vim.o.number = true
+vim.o.relativenumber = true
 
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
-vim.opt.updatetime = 250
-vim.opt.timeoutlen = 300
+vim.o.updatetime = 250
+vim.o.timeoutlen = 300
 
-vim.opt.mouse = "a"
+vim.o.mouse = "a"
 
-vim.opt.scrolloff = 999
-vim.opt.undofile = true
-vim.opt.clipboard = "unnamedplus"
-vim.opt.virtualedit = "block"
+vim.o.scrolloff = 999
+vim.o.undofile = true
+vim.o.clipboard = "unnamedplus"
+vim.o.virtualedit = "block"
 
-vim.opt.splitright = true
-vim.opt.splitbelow = true
+vim.o.splitright = true
+vim.o.splitbelow = true
 
-vim.opt.cursorline = true
-vim.opt.showmode = false
-vim.opt.inccommand = "split"
-vim.opt.signcolumn = "yes"
+vim.o.cursorline = true
+vim.o.showmode = false
+vim.o.inccommand = "split"
+vim.o.signcolumn = "yes"
 
 -- TODO: remove for documentation(K)?
-vim.opt.breakindent = true
-vim.opt.showbreak = icons.rightwards_arrow_with_hook .. " "
+vim.o.breakindent = true
+vim.o.showbreak = icons.rightwards_arrow_with_hook .. " "
 vim.opt.whichwrap:append({
 	b = true,
 	s = true,
@@ -48,7 +49,7 @@ vim.opt.whichwrap:append({
 	["]"] = true,
 })
 
-vim.opt.list = true
+vim.o.list = true
 vim.opt.listchars:append({
 	tab = icons.right_pointing_double_angle .. " ",
 	nbsp = icons.open_box,
@@ -61,8 +62,8 @@ vim.opt.listchars:append({
 })
 
 -- TODO: comments fold
-vim.opt.foldlevel = 99
-vim.opt.foldcolumn = tostring(foldcolumn)
+vim.o.foldlevel = 99
+vim.o.foldcolumn = tostring(foldcolumn)
 vim.opt.diffopt:append("foldcolumn:" .. foldcolumn)
 vim.opt.fillchars:append({
 	fold = " ",

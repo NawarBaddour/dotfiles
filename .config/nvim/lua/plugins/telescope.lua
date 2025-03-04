@@ -19,7 +19,7 @@ return {
 		local builtin = require("telescope.builtin")
 		local themes = require("telescope.themes")
 		-- TODO: close with :q even when modified
-		-- TODO: change dim_inactive to match
+		-- TODO: change dim_inactive to match and in light mode
 		telescope.setup({
 			-- You can put your default mappings / updates / etc. in here
 			--  All the info you're looking for is in `:help telescope.setup()`

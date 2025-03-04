@@ -20,7 +20,7 @@ return {
 		end
 
 		vim.keymap.set({ "n", "x", "o" }, "]h", function()
-			if vim.wo.diff then
+			if vim.o.diff then
 				vim.cmd.normal({ "]c", bang = true })
 			else
 				gitsigns.nav_hunk("next", { target = "all" })
@@ -28,7 +28,7 @@ return {
 		end, { desc = "Next [h]unk" })
 
 		vim.keymap.set({ "n", "x", "o" }, "[h", function()
-			if vim.wo.diff then
+			if vim.o.diff then
 				vim.cmd.normal({ "[c", bang = true })
 			else
 				gitsigns.nav_hunk("prev", { target = "all" })

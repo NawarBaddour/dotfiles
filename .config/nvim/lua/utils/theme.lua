@@ -4,7 +4,7 @@ local _config = {
 	dark = "catppuccin",
 	light = "one_light",
 	is_light = false,
-	transparency = false,
+	transparent = false,
 	dim_inactive = 7,
 }
 
