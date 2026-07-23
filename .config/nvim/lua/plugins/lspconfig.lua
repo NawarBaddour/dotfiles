@@ -7,6 +7,8 @@ return {
 		"williamboman/mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		-- HACK: for java
+		"mfussenegger/nvim-jdtls",
 
 		-- Useful status updates for LSP.
 		-- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
@@ -27,7 +29,7 @@ return {
 			group = vim.api.nvim_create_augroup("nvconfig-lsp-attach", { clear = true }),
 			callback = function(event)
 				local client = vim.lsp.get_client_by_id(event.data.client_id)
-				if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+				if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
 					local lsp_highlight_augroup =
 						vim.api.nvim_create_augroup("nvconfig-lsp-highlight", { clear = false })
 					vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
@@ -57,11 +59,22 @@ return {
 		})
 
 		-- TODO: deprecated, see: "/usr/share/nvim/runtime/lua/vim/diagnostic.lua":1283
-		local signs = { Error = "", Warn = "", Info = "", Hint = "󰌵" }
-		for type, icon in pairs(signs) do
-			local hl = "DiagnosticSign" .. type
-			vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
-		end
+		-- Hack until later
+		vim.diagnostic.config({
+			signs = {
+				text = {
+					[vim.diagnostic.severity.ERROR] = "✘",
+					[vim.diagnostic.severity.WARN] = "▲",
+					[vim.diagnostic.severity.HINT] = "⚑",
+					[vim.diagnostic.severity.INFO] = "»",
+				},
+			},
+		})
+		-- local signs = { Error = "", Warn = "", Info = "", Hint = "󰌵" }
+		-- for kind, icon in pairs(signs) do
+		-- 	local hl = "DiagnosticSign" .. kind
+		-- 	vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+		-- end
 
 		local lsp_servers = {
 			lua_ls = {

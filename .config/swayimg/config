@@ -1,18 +1,24 @@
-font-color = #FF3333
+[font]
+color = #FF3333
 
-[keys]
+[list]
+all = yes
+
+[keys.viewer]
 Left = prev_file
 H = step_left
 h = prev_file
 Right = next_file
 L = step_right
 l = next_file
-Up = zoom_in
+Up = zoom +10
 K = step_up
-k = zoom_in
-Down = zoom_out
+k = zoom +10
+Down = zoom -10
 J = step_down
-j = zoom_out
-underscore = zoom_out
+j = zoom -10
+underscore = zoom -10
 backslash = flip_vertical
 bar = flip_horizontal
+bracketleft = rotate_left
+bracketright = rotate_right

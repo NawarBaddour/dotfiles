@@ -20,20 +20,7 @@ return {
 			require("base46").load_all_highlights()
 		end,
 
-		init = function()
-			local files = vim.fn.glob(vim.g.base46_cache .. "*", true, true)
-
-			if #files == 0 then
-				require("base46").load_all_highlights()
-			else
-				for _, file in ipairs(files) do
-					dofile(file)
-				end
-			end
-
-			theme.config.is_light = vim.o.background == "light"
-			theme.config.transparency = vim.api.nvim_get_hl(0, { name = "Normal" }).bg == nil
-		end,
+		init = function() end,
 
 		config = function()
 			local theme_augroup = vim.api.nvim_create_augroup("nvconfig-theme", { clear = true })
@@ -80,6 +67,9 @@ return {
 			-- FIX: default terminal colors
 			-- FIX: syntax highlighting in Command-line window
 			-- FIX: react theme
+			-- FIX: <A-w> and similar in insert mode stop at the last letter in the page
+			-- FIX: <Leader> in select mode
+			-- FIX: name vs theme_name (and all other `name`)
 			vim.keymap.set("n", "<Leader>tl", function()
 				theme.config.is_light = not theme.config.is_light
 				require("nvchad.utils").reload()

@@ -1,0 +1,58 @@
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.bright]
+black = "#444B6A"
+blue = "#7DA6FF"
+cyan = "#0DB9D7"
+green = "#B9F27C"
+magenta = "#BB9AF7"
+red = "#FF7A93"
+white = "#ACB0D0"
+yellow = "#FF9E64"
+
+[colors.normal]
+black = "#32344A"
+blue = "#7AA2F7"
+cyan = "#449DAB"
+green = "#9ECE6A"
+magenta = "#AD8EE6"
+red = "#F7768E"
+white = "#787C99"
+yellow = "#E0AF68"
+
+[colors.primary]
+background = "#000000"
+foreground = "#A9B1D6"
+
+[font.bold]
+family = "JetBrainsMono NF"
+style = "Bold"
+
+[font.bold_italic]
+family = "JetBrainsMono NF"
+style = "Bold Italic"
+
+[font.italic]
+family = "JetBrainsMono NF"
+style = "Medium Italic"
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[[keyboard.bindings]]
+action = "SpawnNewInstance"
+key = "T"
+mods = "Super|Shift"
+
+[window]
+opacity = 0.45
+
+[window.padding]
+x = 10
+y = 10
+
+[env]
+TERM_PADDING_X= "10"
+TERM_PADDING_Y= "10"

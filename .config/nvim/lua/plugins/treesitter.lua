@@ -1,13 +1,14 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
 	build = ":TSUpdate",
-	main = "nvim-treesitter.configs",
 	-- TODO: dependency?
 	dependencies = {
 		"nvim-treesitter/nvim-treesitter-textobjects",
+		branch = "main",
 		config = function()
 			-- TODO: consider nvim-next
-			local ts_repeat_move = require("nvim-treesitter.textobjects.repeatable_move")
+			local ts_repeat_move = require("nvim-treesitter-textobjects.repeatable_move")
 
 			vim.keymap.set({ "n", "x", "o" }, ";", ts_repeat_move.repeat_last_move)
 			vim.keymap.set({ "n", "x", "o" }, ",", ts_repeat_move.repeat_last_move_opposite)
@@ -16,6 +17,169 @@ return {
 			vim.keymap.set({ "n", "x", "o" }, "F", ts_repeat_move.builtin_F_expr, { expr = true })
 			vim.keymap.set({ "n", "x", "o" }, "t", ts_repeat_move.builtin_t_expr, { expr = true })
 			vim.keymap.set({ "n", "x", "o" }, "T", ts_repeat_move.builtin_T_expr, { expr = true })
+
+			require("nvim-treesitter-textobjects").setup({
+				-- FIX: select causes startuptime due to checking if the queries are available!
+				select = {
+					lookahead = true,
+				},
+				move = {
+					set_jumps = true,
+				},
+			})
+
+			-- TODO: add entire buffer text object (preferably outside treesitter)
+			vim.keymap.set({ "x", "o" }, "ao", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@local.scope", "locals")
+			end, { desc = "sc[o]pe" })
+			vim.keymap.set({ "x", "o" }, "ic", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
+			end, { desc = "[i]nner [c]lass" })
+			vim.keymap.set({ "x", "o" }, "ac", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
+			end, { desc = "[c]lass" })
+			vim.keymap.set({ "x", "o" }, "im", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
+			end, { desc = "[i]nner [m]ethod" })
+			vim.keymap.set({ "x", "o" }, "am", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
+			end, { desc = "[m]ethod" })
+			vim.keymap.set({ "x", "o" }, "if", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@call.inner", "textobjects")
+			end, { desc = "[i]nner [f]unction call" })
+			vim.keymap.set({ "x", "o" }, "af", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@call.outer", "textobjects")
+			end, { desc = "[f]unction call" })
+			vim.keymap.set({ "x", "o" }, "il", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@loop.inner", "textobjects")
+			end, { desc = "[i]nner [l]oop" })
+			vim.keymap.set({ "x", "o" }, "al", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@loop.outer", "textobjects")
+			end, { desc = "[l]oop" })
+			vim.keymap.set({ "x", "o" }, "ii", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@conditional.inner", "textobjects")
+			end, { desc = "[i]nner [i]f statement" })
+			vim.keymap.set({ "x", "o" }, "ai", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@conditional.outer", "textobjects")
+			end, { desc = "[i]f statement" })
+			vim.keymap.set({ "x", "o" }, "ia", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@parameter.inner", "textobjects")
+			end, { desc = "[i]nner [a]rgument" })
+			vim.keymap.set({ "x", "o" }, "aa", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@parameter.outer", "textobjects")
+			end, { desc = "[a]rgument" })
+			vim.keymap.set({ "x", "o" }, "in", function()
+				require("nvim-treesitter-textobjects.select").select_textobject("@comment.inner", "textobjects")
+			end, { desc = "[i]nner comme[n]t" })
+
+			-- TODO: swap word and WORD?
+			vim.keymap.set({ "n", "x", "o" }, "<leader>nc", function()
+				require("nvim-treesitter-textobjects.swap").swap_next("@class.outer")
+			end, { desc = "swap [n]ext [c]lass" })
+			vim.keymap.set({ "n", "x", "o" }, "<leader>nm", function()
+				require("nvim-treesitter-textobjects.swap").swap_next("@function.outer")
+			end, { desc = "swap [n]ext [m]ethod" })
+			vim.keymap.set({ "n", "x", "o" }, "<leader>na", function()
+				require("nvim-treesitter-textobjects.swap").swap_next("@parameter.inner")
+			end, { desc = "swap [n]ext [a]rgument" })
+
+			vim.keymap.set({ "n", "x", "o" }, "<leader>pc", function()
+				require("nvim-treesitter-textobjects.swap").swap_previous("@class.outer")
+			end, { desc = "swap [p]revious [c]lass" })
+			vim.keymap.set({ "n", "x", "o" }, "<leader>pm", function()
+				require("nvim-treesitter-textobjects.swap").swap_previous("@function.outer")
+			end, { desc = "swap [p]revious [m]ethod" })
+			vim.keymap.set({ "n", "x", "o" }, "<leader>pa", function()
+				require("nvim-treesitter-textobjects.swap").swap_previous("@parameter.inner")
+			end, { desc = "swap [p]revious [a]rgument" })
+
+			vim.keymap.set({ "n", "x", "o" }, "]c", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@class.outer", "textobjects")
+			end, { desc = "Next [c]lass start" })
+			vim.keymap.set({ "n", "x", "o" }, "]m", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@function.outer", "textobjects")
+			end, { desc = "Next [m]ethod start" })
+			vim.keymap.set({ "n", "x", "o" }, "]f", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@call.outer", "textobjects")
+			end, { desc = "Next [f]unction call start" })
+			vim.keymap.set({ "n", "x", "o" }, "]l", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@loop.outer", "textobjects")
+			end, { desc = "Next [l]oop start" })
+			vim.keymap.set({ "n", "x", "o" }, "]i", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@conditional.outer", "textobjects")
+			end, { desc = "Next [i]f statement start" })
+			vim.keymap.set({ "n", "x", "o" }, "]a", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@parameter.outer", "textobjects")
+			end, { desc = "Next [a]rgument start" })
+			vim.keymap.set({ "n", "x", "o" }, "]n", function()
+				require("nvim-treesitter-textobjects.move").goto_next_start("@comment.outer", "textobjects")
+			end, { desc = "Next comme[n]t start" })
+
+			vim.keymap.set({ "n", "x", "o" }, "]C", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@class.outer", "textobjects")
+			end, { desc = "Next [C]lass end" })
+			vim.keymap.set({ "n", "x", "o" }, "]M", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@function.outer", "textobjects")
+			end, { desc = "Next [M]ethod end" })
+			vim.keymap.set({ "n", "x", "o" }, "]F", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@call.outer", "textobjects")
+			end, { desc = "Next [F]unction call end" })
+			vim.keymap.set({ "n", "x", "o" }, "]L", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@loop.outer", "textobjects")
+			end, { desc = "Next [L]oop end" })
+			vim.keymap.set({ "n", "x", "o" }, "]I", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@conditional.outer", "textobjects")
+			end, { desc = "Next [I]f statement end" })
+			vim.keymap.set({ "n", "x", "o" }, "]A", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@parameter.outer", "textobjects")
+			end, { desc = "Next [A]rgument end" })
+			vim.keymap.set({ "n", "x", "o" }, "]N", function()
+				require("nvim-treesitter-textobjects").goto_next_end("@comment.outer", "textobjects")
+			end, { desc = "Next comme[N]t end" })
+
+			vim.keymap.set({ "n", "x", "o" }, "[c", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@class.outer", "textobjects")
+			end, { desc = "Previous [c]lass start" })
+			vim.keymap.set({ "n", "x", "o" }, "[m", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@function.outer", "textobjects")
+			end, { desc = "Previous [m]ethod start" })
+			vim.keymap.set({ "n", "x", "o" }, "[f", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@call.outer", "textobjects")
+			end, { desc = "Previous [f]unction call start" })
+			vim.keymap.set({ "n", "x", "o" }, "[l", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@loop.outer", "textobjects")
+			end, { desc = "Previous [l]oop start" })
+			vim.keymap.set({ "n", "x", "o" }, "[i", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@conditional.outer", "textobjects")
+			end, { desc = "Previous [i]f statement start" })
+			vim.keymap.set({ "n", "x", "o" }, "[a", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@parameter.outer", "textobjects")
+			end, { desc = "Previous [a]rgument start" })
+			vim.keymap.set({ "n", "x", "o" }, "[n", function()
+				require("nvim-treesitter-textobjects").goto_previous_start("@comment.outer", "textobjects")
+			end, { desc = "Previous comme[n]t start" })
+
+			vim.keymap.set({ "n", "x", "o" }, "[C", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@class.outer", "textobjects")
+			end, { desc = "Previous [C]lass end" })
+			vim.keymap.set({ "n", "x", "o" }, "[M", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@function.outer", "textobjects")
+			end, { desc = "Previous [M]ethod end" })
+			vim.keymap.set({ "n", "x", "o" }, "[F", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@call.outer", "textobjects")
+			end, { desc = "Previous [F]unction call end" })
+			vim.keymap.set({ "n", "x", "o" }, "[L", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@loop.outer", "textobjects")
+			end, { desc = "Previous [L]oop end" })
+			vim.keymap.set({ "n", "x", "o" }, "[I", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@conditional.outer", "textobjects")
+			end, { desc = "Previous [I]f statement end" })
+			vim.keymap.set({ "n", "x", "o" }, "[A", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@parameter.outer", "textobjects")
+			end, { desc = "Previous [A]rgument end" })
+			vim.keymap.set({ "n", "x", "o" }, "[N", function()
+				require("nvim-treesitter-textobjects").goto_previous_end("@comment.outer", "textobjects")
+			end, { desc = "Previous comme[N]t end" })
 		end,
 	},
 	opts = {
@@ -45,85 +209,6 @@ return {
 				node_incremental = "<A-u>",
 				scope_incremental = "<A-S-u>",
 				node_decremental = "<A-d>",
-			},
-		},
-		textobjects = {
-			-- FIX: select causes startuptime due to checking if the queries are available!
-			select = {
-				enable = true,
-				lookahead = true,
-				keymaps = {
-					-- TODO: add entire buffer text object (preferably outside treesitter)
-					["ao"] = { query = "@local.scope", query_group = "locals", desc = "sc[o]pe" },
-					["ic"] = { query = "@class.inner", desc = "[i]nner [c]lass" },
-					["ac"] = { query = "@class.outer", desc = "[c]lass" },
-					["im"] = { query = "@function.inner", desc = "[i]nner [m]ethod" },
-					["am"] = { query = "@function.outer", desc = "[m]ethod" },
-					["if"] = { query = "@call.inner", desc = "[i]nner [f]unction call" },
-					["af"] = { query = "@call.outer", desc = "[f]unction call" },
-					["il"] = { query = "@loop.inner", desc = "[i]nner [l]oop" },
-					["al"] = { query = "@loop.outer", desc = "[l]oop" },
-					["ii"] = { query = "@conditional.inner", desc = "[i]nner [i]f statement" },
-					["ai"] = { query = "@conditional.outer", desc = "[i]f statement" },
-					["ia"] = { query = "@parameter.inner", desc = "[i]nner [a]rgument" },
-					["aa"] = { query = "@parameter.outer", desc = "[a]rgument" },
-					["in"] = { query = "@comment.inner", desc = "[i]nner comme[n]t" },
-					["an"] = { query = "@comment.outer", desc = "comme[n]t" },
-				},
-			},
-			move = {
-				enable = true,
-				set_jumps = true,
-				goto_next_start = {
-					["]c"] = { query = "@class.outer", desc = "Next [c]lass start" },
-					["]m"] = { query = "@function.outer", desc = "Next [m]ethod start" },
-					["]f"] = { query = "@call.outer", desc = "Next [f]unction call start" },
-					["]l"] = { query = "@loop.outer", desc = "Next [l]oop start" },
-					["]i"] = { query = "@conditional.outer", desc = "Next [i]f statement start" },
-					["]a"] = { query = "@parameter.outer", desc = "Next [a]rgument start" },
-					["]n"] = { query = "@comment.outer", desc = "Next comme[n]t start" },
-				},
-				goto_next_end = {
-					["]C"] = { query = "@class.outer", desc = "Next [C]lass end" },
-					["]M"] = { query = "@function.outer", desc = "Next [M]ethod end" },
-					["]F"] = { query = "@call.outer", desc = "Next [F]unction call end" },
-					["]L"] = { query = "@loop.outer", desc = "Next [L]oop end" },
-					["]I"] = { query = "@conditional.outer", desc = "Next [I]f statement end" },
-					["]A"] = { query = "@parameter.outer", desc = "Next [A]rgument end" },
-					["]N"] = { query = "@comment.outer", desc = "Next comme[N]t end" },
-				},
-				goto_previous_start = {
-					["[c"] = { query = "@class.outer", desc = "Previous [c]lass start" },
-					["[m"] = { query = "@function.outer", desc = "Previous [m]ethod start" },
-					["[f"] = { query = "@call.outer", desc = "Previous [f]unction call start" },
-					["[l"] = { query = "@loop.outer", desc = "Previous [l]oop start" },
-					["[i"] = { query = "@conditional.outer", desc = "Previous [i]f statement start" },
-					["[a"] = { query = "@parameter.outer", desc = "Previous [a]rgument start" },
-					["[n"] = { query = "@comment.outer", desc = "Previous comme[n]t start" },
-				},
-				goto_previous_end = {
-					["[C"] = { query = "@class.outer", desc = "Previous [C]lass end" },
-					["[M"] = { query = "@function.outer", desc = "Previous [M]ethod end" },
-					["[F"] = { query = "@call.outer", desc = "Previous [F]unction call end" },
-					["[L"] = { query = "@loop.outer", desc = "Previous [L]oop end" },
-					["[I"] = { query = "@conditional.outer", desc = "Previous [I]f statement end" },
-					["[A"] = { query = "@parameter.outer", desc = "Previous [A]rgument end" },
-					["[N"] = { query = "@comment.outer", desc = "Previous comme[N]t end" },
-				},
-			},
-			swap = {
-				enable = true,
-				-- TODO: swap word and WORD?
-				swap_next = {
-					["<leader>nc"] = { query = "@class.outer", desc = "swap [n]ext [c]lass" },
-					["<leader>nm"] = { query = "@function.outer", desc = "swap [n]ext [m]ethod" },
-					["<leader>na"] = { query = "@parameter.inner", desc = "swap [n]ext [a]rgument" },
-				},
-				swap_previous = {
-					["<leader>pc"] = { query = "@class.outer", desc = "swap [p]revious [c]lass" },
-					["<leader>pm"] = { query = "@function.outer", desc = "swap [p]revious [m]ethod" },
-					["<leader>pa"] = { query = "@parameter.inner", desc = "swap [p]revious [a]rgument" },
-				},
 			},
 		},
 	},

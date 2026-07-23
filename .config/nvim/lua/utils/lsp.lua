@@ -14,6 +14,7 @@ function M.capabilities.get()
 	return _capabilities
 end
 
+-- TODO: h grr
 M.keymaps = {}
 
 M.keymaps.ufo = {

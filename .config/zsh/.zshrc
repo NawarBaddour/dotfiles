@@ -9,6 +9,7 @@ export ZSH_STATE_DIR="${XDG_STATE_HOME}/zsh"
 mkdir -p "$ZSH_STATE_DIR"
 
 # Options
+setopt EXTENDED_GLOB
 setopt GLOB_DOTS
 setopt CDABLE_VARS
 setopt AUTO_CD
@@ -76,6 +77,9 @@ source "${SHELL_HOME}/startrc"
 # Load fzf extensions
 source "/usr/share/fzf/completion.zsh"
 source "/usr/share/fzf/key-bindings.zsh"
+
+# Load zoxide
+eval "$(zoxide init zsh)"
 
 # Load plugins
 export ZSH_CUSTOM="$ZDOTDIR"

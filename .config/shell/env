@@ -1,3 +1,5 @@
+# TODO: Should be minimal because it's loaded even for non interactive shells in zsh
+
 # XDG Base Directory
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_CACHE_HOME="${HOME}/.cache"
@@ -17,6 +19,7 @@ source "${GENERAL_THEME_DIR}/colors"
 if [[ ":${PATH}:" != *":${HOME}/.local/bin:"* ]]; then
 	export PATH="${PATH:+${PATH}:}${HOME}/.local/bin"
 fi
+export BROWSER="brave"
 export EDITOR="nvim"
 export PAGER="less"
 
@@ -25,8 +28,7 @@ export ZDOTDIR="${XDG_CONFIG_HOME}/zsh"
 
 # Program settings
 export LESS="-R -M --use-color -DPkY\$DSkY\$DNR\$"
-export MANPAGER="less -Dd+R -Du+M"
-export MANROFFOPT="-P -c"
+export MANPAGER="nvim -c Man!"
 export AUTO_NOTIFY_THRESHOLD=10
 export AUTO_NOTIFY_WHITELIST=("sleep" "cp" "mv" "rm" "pacman" "yay")
 

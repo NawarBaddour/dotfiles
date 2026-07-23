@@ -2,15 +2,18 @@
 readonly GIT_LOG_FORMAT="%C(bold)%h%C(auto)%d%C(no-bold) %s%C(white) [%aN]%C(black)%C(bold) %cr%C(auto)"
 
 # Functions
-lf()
-{
-    cd "$(command lf -print-last-dir "$@")"
+y() {
+	local -r tmp="/tmp/yazi-cwd"
+	yazi "$@" --cwd-file="$tmp"
+	local -r cwd="$(<"$tmp")" 2> "/dev/null"
+	[ "$cwd" != "$PWD" ] && cd "$cwd"
+	command rm -f "$tmp"
 }
 
 pn()
 {
 	local mount_point
-	if mount_point=$(ssh-phone $@); then
+	if mount_point="$(ssh-phone "$@")"; then
 		cd "$mount_point"
 	fi
 }
